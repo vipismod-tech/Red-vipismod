@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VIPISMOD-CLUOD — Kho Lưu Trữ, Cluod Phone &amp; Tiện Ích</title>
+  <title>VIPISMOD-CLUOD — Kho Proxy, Cluod Phone &amp; Tiện Ích</title>
   <style>
     :root {
       --bg: #0b0d17;
@@ -28,9 +28,7 @@
       padding-bottom: 84px;
       -webkit-tap-highlight-color: transparent;
     }
-    svg { width: 20px; height: 20px; flex-shrink: 0; }
 
-    /* Giao diện Hiện đại iOS & Rainbow */
     body.theme-ios {
       background: linear-gradient(180deg, #0d1324 0%, #090c16 100%);
     }
@@ -189,6 +187,19 @@
     .section { display: none; flex-direction: column; gap: 12px; }
     .section.active { display: flex; }
 
+    .proxy-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .proxy-meta { color: var(--muted); font-size: 11px; }
+
     .music-bar {
       display: flex;
       align-items: center;
@@ -199,6 +210,7 @@
       padding: 8px 10px;
     }
 
+    /* Cluod Phone giữ nguyên */
     .vmos-box {
       display: none;
       flex-direction: column;
@@ -347,9 +359,9 @@
           <div>
             <div>
               <span class="brand-name">VIPISMOD-CLUOD</span>
-              <span class="badge-sync">SYNC</span>
+              <span class="badge-sync">PROXY SYNC</span>
             </div>
-            <div class="brand-sub">Kho Lưu Trữ, Cluod Phone &amp; Tiện Ích</div>
+            <div class="brand-sub">Kho Proxy, Cluod Phone &amp; Tiện Ích</div>
           </div>
         </div>
         <div class="header-actions">
@@ -358,8 +370,8 @@
             <button type="button" class="theme-btn" data-theme="ios">Hiện đại</button>
             <button type="button" class="theme-btn" data-theme="rainbow">Rainbow</button>
           </div>
-          <button type="button" class="btn" id="btnDeviceInfo">Thiết bị</button>
-          <button type="button" class="btn btn-primary" id="btnAuthQuick">Đăng nhập</button>
+          <button type="button" class="btn" id="btnDeviceInfo">Proxy Máy</button>
+          <button type="button" class="btn btn-primary" id="btnAuthQuick">Tài khoản Proxy</button>
         </div>
       </div>
 
@@ -373,12 +385,22 @@
       </div>
     </header>
 
-    <!-- 1. KHO FILE -->
+    <!-- 1. KHO PROXY -->
     <section id="sec-files" class="section active">
       <div class="card">
-        <h3>Kho File &amp; Link Công Khai</h3>
-        <div class="muted">Các file và link được đồng bộ trực tiếp trên VIPISMOD-CLUOD.</div>
-        <input class="input" id="fileSearch" placeholder="Tìm kiếm file, script, link..." />
+        <h3>Kho Proxy Công Khai</h3>
+        <div class="muted">Danh sách Proxy được đồng bộ trực tiếp trên VIPISMOD-CLUOD (giữ nguyên Cluod Phone ở tab Cluod).</div>
+        <div class="row">
+          <input class="input" id="proxyInput" placeholder="Nhập proxy (vd: 103.21.244.1:8080 hoặc socks5://...)" style="flex:1;min-width:200px;" />
+          <select class="input" id="proxyType" style="width:auto;">
+            <option value="HTTP">HTTP</option>
+            <option value="HTTPS">HTTPS</option>
+            <option value="SOCKS5">SOCKS5</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btnAddProxy">Lưu Proxy</button>
+        </div>
+        <input class="input" id="proxySearch" placeholder="Tìm kiếm IP, cổng hoặc loại Proxy..." />
+        <div id="proxyList" style="display:flex;flex-direction:column;gap:8px;"></div>
         <div class="row">
           <button type="button" class="btn btn-vmos" id="btnQuickVmosFromHome">📱 Lấy máy VMOS (meows.vn)</button>
           <button type="button" class="btn btn-green" id="btnOpenCloudTab">Mở mục Cluod Phone</button>
@@ -386,19 +408,19 @@
       </div>
     </section>
 
-    <!-- 2. PHẦN THƯỞNG -->
+    <!-- 2. PHẦN THƯỞNG PROXY -->
     <section id="sec-rewards" class="section">
       <div class="card">
-        <h3>Phần Thưởng (+50 điểm / link)</h3>
-        <div class="muted">Hoàn thành nhiệm vụ link bên dưới để nhận điểm vào tài khoản VIPISMOD-CLUOD.</div>
+        <h3>Proxy Thưởng (+50 điểm)</h3>
+        <div class="muted">Nhận điểm thưởng để mở khóa gói Proxy tốc độ cao trong VIPISMOD-CLUOD.</div>
         <div class="row">
-          <button type="button" class="btn btn-primary" id="btnClaimReward">Nhận +50 điểm thưởng</button>
+          <button type="button" class="btn btn-primary" id="btnClaimReward">Nhận +50 điểm Proxy</button>
           <span class="muted" id="rewardText">Số dư hiện tại: 50 điểm</span>
         </div>
       </div>
     </section>
 
-    <!-- 3. CLUOD PHONE -->
+    <!-- 3. CLUOD PHONE (GIỮ NGUYÊN) -->
     <section id="sec-cloud" class="section">
       <div class="card">
         <h3>Cluod Phone — Quản Lý &amp; Lấy Máy VMOS</h3>
@@ -441,82 +463,83 @@
       </div>
     </section>
 
-    <!-- 4. XẾP HẠNG -->
+    <!-- 4. XẾP HẠNG PROXY -->
     <section id="sec-rank" class="section">
       <div class="card">
-        <h3>Bảng Xếp Hạng</h3>
+        <h3>Bảng Xếp Hạng Proxy</h3>
         <div class="row" style="justify-content:space-between;">
-          <span>#1 <strong>admin</strong> · Pro Max</span>
+          <span>#1 <strong>admin</strong> · Proxy Pro Max</span>
           <span style="color:#fbbf24;font-weight:700;">1.000.000.000 điểm</span>
         </div>
         <div class="row" style="justify-content:space-between;">
-          <span>#2 <strong>H.Phong</strong> · VIP</span>
+          <span>#2 <strong>H.Phong</strong> · Proxy VIP</span>
           <span id="rankMyPts" style="color:#60a5fa;font-weight:700;">50 điểm</span>
         </div>
       </div>
     </section>
 
-    <!-- 5. KHÁC & MINI GAME -->
+    <!-- 5. KHÁC (PROXY TOOLS) -->
     <section id="sec-other" class="section">
       <div class="card">
-        <h3>Khác &amp; Tiện Ích</h3>
+        <h3>Bộ Công Cụ Proxy</h3>
         <div class="grid-3">
-          <button type="button" class="btn">🧩 Lắp Ghép Vô Tận</button>
-          <button type="button" class="btn">🎣 Câu Cá Vạn Cân</button>
-          <button type="button" class="btn">⚡ Geometry Dash</button>
-          <button type="button" class="btn">🐍 Rắn Săn Mồi Neon</button>
-          <button type="button" class="btn">💣 Dò Mìn Kho Báu</button>
-          <button type="button" class="btn">🃏 Lật Thẻ Trí Nhớ</button>
+          <button type="button" class="btn proxy-tool" data-tool="Kiểm tra ping Proxy">⚡ Kiểm tra ping Proxy</button>
+          <button type="button" class="btn proxy-tool" data-tool="Xoay vòng IP Proxy">🔄 Xoay vòng IP Proxy</button>
+          <button type="button" class="btn proxy-tool" data-tool="Xuất danh sách Proxy TXT">📄 Xuất Proxy TXT</button>
+          <button type="button" class="btn proxy-tool" data-tool="Lọc SOCKS5 sống">🟢 Lọc SOCKS5 sống</button>
+          <button type="button" class="btn proxy-tool" data-tool="Lọc HTTP/HTTPS sống">🔵 Lọc HTTP/HTTPS sống</button>
+          <button type="button" class="btn proxy-tool" data-tool="Sao chép toàn bộ Proxy">📋 Sao chép Proxy</button>
         </div>
+        <div class="muted" id="proxyToolStatus">Sẵn sàng xử lý danh sách Proxy.</div>
       </div>
     </section>
 
-    <!-- 6. HỖ TRỢ -->
+    <!-- 6. HỖ TRỢ PROXY -->
     <section id="sec-support" class="section">
       <div class="card">
-        <h3>Hỗ Trợ VIPISMOD-CLUOD</h3>
+        <h3>Hỗ Trợ Proxy — VIPISMOD-CLUOD</h3>
         <div class="grid-3">
-          <a class="btn" href="https://www.tiktok.com/@h.phongkkk123" target="_blank" rel="noopener">TikTok: h.phongkkk123</a>
-          <button type="button" class="btn" id="btnDiscord">Discord: kinkk</button>
-          <a class="btn btn-primary" href="https://t.me/vipismod" target="_blank" rel="noopener">Telegram: vipismod</a>
+          <a class="btn" href="https://www.tiktok.com/@h.phongkkk123" target="_blank" rel="noopener">TikTok Proxy: h.phongkkk123</a>
+          <button type="button" class="btn" id="btnDiscord">Discord Proxy: kinkk</button>
+          <a class="btn btn-primary" href="https://t.me/vipismod" target="_blank" rel="noopener">Telegram Proxy: vipismod</a>
         </div>
       </div>
     </section>
 
-    <!-- 7. TÀI KHOẢN -->
+    <!-- 7. TÀI KHOẢN PROXY -->
     <section id="sec-account" class="section">
       <div class="card">
-        <h3>Thông Tin Tài Khoản</h3>
-        <div class="muted" id="accInfoText">Tài khoản: H.Phong • Danh hiệu: Bình thường</div>
-        <div class="muted" id="accPointsText">Số dư điểm: 50 điểm</div>
-        <div class="muted" id="accDeviceText">Thiết bị: Đang tải...</div>
+        <h3>Thông Tin Tài Khoản Proxy</h3>
+        <div class="muted" id="accInfoText">Tài khoản: H.Phong • Gói: Proxy Thường</div>
+        <div class="muted" id="accPointsText">Số dư điểm Proxy: 50 điểm</div>
+        <div class="muted" id="accDeviceText">Thiết bị Proxy: Đang tải...</div>
       </div>
     </section>
   </div>
 
   <!-- BOTTOM NAV -->
   <nav class="bottom-nav">
-    <button type="button" class="nav-item active" data-tab="files">📁<span>Kho File</span></button>
+    <button type="button" class="nav-item active" data-tab="files">🌐<span>Kho Proxy</span></button>
     <button type="button" class="nav-item" data-tab="rewards">🎁<span>Thưởng</span></button>
     <button type="button" class="nav-item" data-tab="cloud">📱<span>Cluod</span></button>
     <button type="button" class="nav-item" data-tab="rank">🏆<span>Xếp Hạng</span></button>
-    <button type="button" class="nav-item" data-tab="other">🎮<span>Khác</span></button>
+    <button type="button" class="nav-item" data-tab="other">⚙️<span>Khác</span></button>
     <button type="button" class="nav-item" data-tab="support">💬<span>Hỗ Trợ</span></button>
-    <button type="button" class="nav-item" data-tab="account">👤<span>Tài Khoản</span></button>
+    <button type="button" class="nav-item" data-tab="account">👤<span>Proxy Acc</span></button>
   </nav>
 
   <!-- GEMINI AI CHAT -->
   <button type="button" class="gemini-fab" id="geminiFab">Gemini AI</button>
   <div class="gemini-panel" id="geminiPanel">
     <div style="padding:10px 12px;background:#1a2035;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
-      <strong style="font-size:13px;">Gemini AI</strong>
+      <strong style="font-size:13px;">Gemini AI (Proxy)</strong>
       <button type="button" class="btn" id="geminiClose" style="padding:3px 8px;font-size:11px;">✕</button>
     </div>
     <div style="padding:8px 10px;border-bottom:1px solid var(--border);">
       <input class="input" id="geminiKey" type="password" placeholder="Dán Gemini API Key (tùy chọn)" style="padding:6px 8px;font-size:11.5px;" />
     </div>
     <div class="gemini-msgs" id="geminiMsgs">
-      <div class="msg ai">Xin chào! Mình là Gemini AI trong VIPISMOD-CLUOD. Bạn cần hỗ trợ gì?</div>
+      <div class="msg ai">Xin chào! Hỏi Gemini AI về cấu hình Proxy hoặc Cluod Phone tại đây.</div>
     </div>
     <form id="geminiForm" style="display:flex;gap:6px;padding:8px;border-top:1px solid var(--border);">
       <input class="input" id="geminiInput" placeholder="Hỏi Gemini AI..." style="padding:7px 10px;font-size:12.5px;" required />
@@ -543,37 +566,5 @@
         }
       }
 
-      let points = Number(safeGet('vipismod_pts', '50'));
-      if (Number.isNaN(points)) points = 50;
-
-      let machines = safeParse(safeGet('vipismod_machines', ''), [
-        { name: 'vmos1', url: MEOWS_URL }
-      ]);
-
-      function init() {
-        // Chuyển tab
-        function switchTab(tab) {
-          document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-          document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-          const sec = document.getElementById('sec-' + tab);
-          const nav = document.querySelector(`.nav-item[data-tab="${tab}"]`);
-          if (sec) sec.classList.add('active');
-          if (nav) nav.classList.add('active');
-        }
-        document.querySelectorAll('.nav-item').forEach(btn => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-        });
-
-        // Đổi giao diện Thường / Hiện đại / Rainbow
-        document.querySelectorAll('.theme-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            document.body.className = btn.dataset.theme === 'default' ? '' : 'theme-' + btn.dataset.theme;
-          });
-        });
-
-        // Điểm thưởng
-        function syncPoints() {
-          safeSet('vipismod_pts', String(points));
-          const rt =
+      let points = Number(safeGet('vipismod_proxy_pts', '50'));
+      if (Number.i
